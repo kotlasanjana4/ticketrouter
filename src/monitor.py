@@ -11,7 +11,7 @@ from evidently.presets import DataDriftPreset
 
 API_URL = os.getenv(
     "TICKETROUTER_API_URL",
-    "https://ticketrouter-api.onrender.com/api/tickets"
+    "https://ticketrouter-0lnh.onrender.com/api/tickets"
 )
 
 REFERENCE_PATH = "reference_monitoring.csv"
@@ -48,7 +48,9 @@ def fetch_production_tickets():
     tickets = response.json().get("tickets", [])
 
     if not tickets:
-        raise RuntimeError("No production tickets available.")
+        return pd.DataFrame(
+            columns=["subject", "description", "queue"]
+        )
 
     return pd.DataFrame([
         {
